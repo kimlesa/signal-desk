@@ -10,7 +10,7 @@ fi
 
 for img in signal-desk:training signal-desk:airflow-ui signal-desk:1.0; do
   if ! "$docker_bin" image inspect "$img" >/dev/null 2>&1; then
-    echo "Missing local image: $img. See DEFENSE.md, section Setup."
+    echo "Missing local image: $img. See the Docker section in README.md."
     exit 1
   fi
 done

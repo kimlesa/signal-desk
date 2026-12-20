@@ -10,10 +10,6 @@
 
 Вариант В — компактная ML-модель scikit-learn, обучаемая на CPU. Данные полностью синтетические (80 обучающих обращений, 20 независимых проверочных случаев). Обучающие примеры создавались вручную по четырём категориям. Eval содержит 16 валидных текстов и 4 проверки неверного формата. Реальные обращения и персональные данные отсутствуют.
 
-## Демонстрация на защите
-
-Пошаговый сценарий и ссылки на живые проверки — в [DEFENSE.md](DEFENSE.md). На подготовленном Mac фоновый стенд запускается командой `bash scripts/start_walkthrough.sh`.
-
 ## Архитектура
 
 ```mermaid
@@ -134,6 +130,22 @@ docker run --rm -p 8000:8000 --name signal-desk signal-desk:1.0
 ```
 
 Сборка обучает и публикует baseline и candidate, затем переносит только выпущенные модели в runtime-образ. Образ использует Python 3.11.14-slim-bookworm. На сетях с дополнительным доверенным CA можно передать PEM-файл в BuildKit без помещения сертификата в слой образа: `docker build --secret id=pip_ca,src=/path/to/trusted-ca.pem -t signal-desk:1.0 .`. На данном Mac такая сборка прошла проверку TLS с системными сертификатами. Повторить curl-запросы выше. Фактически контейнер проверен на 127.0.0.1:8001, чтобы локальный сервис на 8000 продолжал работать. Для отката Docker: остановить контейнер, запустить `docker run --rm -p 8000:8000 -e SIGNAL_RELEASE=baseline-v1 signal-desk:1.0` и проверить /version и /predict. Для локального сервиса остановить текущий процесс, выполнить `python -m pipeline rollback --run-key baseline-v1`, повторить запуск и smoke-test. Возврат кандидата аналогично через его ID.
+
+### Локальный стенд MLflow, Airflow и API в Docker
+
+Для одновременного запуска трёх компонентов в Docker подготовить образы:
+
+```bash
+docker build -t signal-desk:1.0 .
+docker build --target build -t signal-desk:training .
+curl -fsSL https://raw.githubusercontent.com/apache/airflow/constraints-2.10.5/constraints-3.11.txt -o /tmp/signal-airflow-constraints.txt
+docker build -f scripts/Dockerfile.airflow-ui \
+  --secret id=airflow_constraints,src=/tmp/signal-airflow-constraints.txt \
+  -t signal-desk:airflow-ui .
+bash scripts/start_walkthrough.sh
+```
+
+MLflow доступен на http://127.0.0.1:5001, Airflow на http://127.0.0.1:8085. После успешного запуска DAG повторить `bash scripts/start_walkthrough.sh`, чтобы запустить API на http://127.0.0.1:8002. Для загрузки нового опубликованного релиза выполнить `docker restart signal-desk-live`.
 
 ## CI, логи и эксплуатация
 
