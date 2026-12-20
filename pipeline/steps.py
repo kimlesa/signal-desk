@@ -25,6 +25,8 @@ def tracking():
     STATE.mkdir(parents=True, exist_ok=True)
     if not os.environ.get("MLFLOW_TRACKING_URI"):
         mlflow.set_tracking_uri(f"sqlite:///{STATE / 'mlflow.db'}")
+    if mlflow.get_experiment_by_name(EXPERIMENT) is None:
+        mlflow.create_experiment(EXPERIMENT, artifact_location=(STATE / "mlartifacts").as_uri())
     mlflow.set_experiment(EXPERIMENT)
 
 
@@ -142,7 +144,11 @@ def publish(key):
     if digest(directory / "model.joblib") != report["model_sha256"]:
         raise RuntimeError("Model checksum mismatch")
     tracking()
-    registered = mlflow.register_model(f"runs:/{report['mlflow_run_id']}/model", REGISTRY)
+    client = mlflow.MlflowClient()
+    existing = [version for version in client.search_model_versions(f"name = '{REGISTRY}'")
+                if version.run_id == report["mlflow_run_id"]]
+    registered = existing[0] if existing else mlflow.register_model(
+        f"runs:/{report['mlflow_run_id']}/model", REGISTRY)
     metadata = {
         "version": key,
         "variant": manifest["variant"],
