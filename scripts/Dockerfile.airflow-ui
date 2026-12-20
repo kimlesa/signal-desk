@@ -1,0 +1,6 @@
+FROM signal-desk:training
+RUN python -m venv /opt/airflow-env
+RUN --mount=type=secret,id=pip_ca,required=false --mount=type=secret,id=airflow_constraints \
+    if [ -f /run/secrets/pip_ca ]; then export PIP_CERT=/run/secrets/pip_ca; fi; \
+    /opt/airflow-env/bin/pip install --disable-pip-version-check --no-cache-dir "apache-airflow==2.10.5" --constraint /run/secrets/airflow_constraints
+ENV PATH="/opt/airflow-env/bin:$PATH"
