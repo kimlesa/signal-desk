@@ -1,0 +1,5 @@
+-r requirements-runtime.txt
+mlflow==2.22.1
+pandas==2.2.3
+pytest==8.3.5
+httpx==0.28.1

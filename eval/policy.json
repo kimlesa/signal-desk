@@ -1,0 +1,7 @@
+{
+  "eval_version": "1.0.0",
+  "min_accuracy": 0.75,
+  "min_invalid_rejection": 1.0,
+  "min_valid_cases": 16,
+  "min_invalid_cases": 4
+}

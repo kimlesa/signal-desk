@@ -1,0 +1,24 @@
+name: Signal Desk CI
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - run: python -m pipeline run --variant candidate --run-key ci-candidate
+      - name: Confirm blocked release
+        run: |
+          python -m pipeline prepare --variant degraded --run-key ci-degraded
+          python -m pipeline evaluate --run-key ci-degraded
+          if python -m pipeline validate --run-key ci-degraded; then exit 1; fi
+          test ! -f .state/releases/ci-degraded/release.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quality-reports
+          path: .state/runs/*/*.json

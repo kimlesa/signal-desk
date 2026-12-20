@@ -1,0 +1,20 @@
+{"id": "01", "text": "Пора сменить пин код карты", "expected": "cards", "category": "normal"}
+{"id": "02", "text": "Банкомат не отдал наличные", "expected": "cards", "category": "normal"}
+{"id": "03", "text": "Хочу перевыпуск карточки", "expected": "cards", "category": "edge"}
+{"id": "04", "text": "Банкомат зажевал картчку", "expected": "cards", "category": "typo"}
+{"id": "05", "text": "Получатель перевода не видит деньги", "expected": "payments", "category": "normal"}
+{"id": "06", "text": "Где чек по платежу за ЖКХ", "expected": "payments", "category": "normal"}
+{"id": "07", "text": "Перевод завис и не зачисляется", "expected": "payments", "category": "edge"}
+{"id": "08", "text": "Что делать с неудачным платижом", "expected": "payments", "category": "typo"}
+{"id": "09", "text": "Не могу войти после смены телефона", "expected": "access", "category": "normal"}
+{"id": "10", "text": "Забыла пароль личного кабинета", "expected": "access", "category": "normal"}
+{"id": "11", "text": "Автаризация не проходит", "expected": "access", "category": "typo"}
+{"id": "12", "text": "При входе приложение просит код", "expected": "access", "category": "edge"}
+{"id": "13", "text": "Звонили мошенники и просили пароль", "expected": "fraud", "category": "normal"}
+{"id": "14", "text": "Чужая покупка, я её не совершал", "expected": "fraud", "category": "normal"}
+{"id": "15", "text": "Похоже, на мой аккаунт получили доступ мошенники", "expected": "fraud", "category": "edge"}
+{"id": "16", "text": "Списания без моего согласия по карте", "expected": "fraud", "category": "edge"}
+{"id": "17", "text": "", "expected": "invalid", "category": "empty"}
+{"id": "18", "text": "   ", "expected": "invalid", "category": "whitespace"}
+{"id": "19", "text": 12345, "expected": "invalid", "category": "wrong_type"}
+{"id": "20", "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "expected": "invalid", "category": "too_long"}
