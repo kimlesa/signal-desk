@@ -23,6 +23,8 @@ Baseline — TF-IDF слов + логистическая регрессия. Ca
 
 ## Установка
 
+На текущем Mac уже созданы `.runtime` и `.airflow-venv`; достаточно активировать нужное окружение. При чистом клонировании установите Python 3.11, например через [uv](https://docs.astral.sh/uv/).
+
 Python 3.11, Git; для контейнера Docker Desktop. GPU, API-ключ и облако не нужны. На Mac с Apple Silicon достаточно CPU и нескольких гигабайт свободного места. Команды выполнять из корня проекта.
 
 ```bash
@@ -102,6 +104,8 @@ docker run --rm -p 8000:8000 --name signal-desk signal-desk:1.0
 Сборка обучает и публикует baseline и candidate, затем переносит только выпущенные модели в runtime-образ. Повторить curl-запросы выше. Для отката Docker: остановить контейнер, запустить `docker run --rm -p 8000:8000 -e SIGNAL_RELEASE=baseline-v1 signal-desk:1.0` и проверить /version и /predict. Для локального сервиса остановить текущий процесс, выполнить `python -m pipeline rollback --run-key baseline-v1`, повторить запуск и smoke-test. Возврат кандидата аналогично через его ID.
 
 ## CI, логи и эксплуатация
+
+После выпуска baseline-v1 и candidate-v2 можно получить свидетельства запросов, мониторинга и отката командой `python -m scripts.demo_evidence`.
 
 GitHub Actions определён в `.github/workflows/ci.yml`: тесты, выпуск допустимой версии, проверка блокировки деградировавшей модели, сохранение отчётов. После отправки в GitHub проверить вкладку Actions.
 
