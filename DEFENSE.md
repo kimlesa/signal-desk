@@ -8,7 +8,7 @@
 2. В терминале перейти в корень проекта и выполнить:
 
    ```bash
-   cd "/Users/i.s.shin/Documents/ChatGPT/учеба/signal-desk"
+   cd signal-desk
    bash scripts/start_walkthrough.sh
    ```
 
