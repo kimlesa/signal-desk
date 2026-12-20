@@ -1,9 +1,9 @@
-from sklearn.metrics import accuracy_score, confusion_matrix, f1_score
-
 from app.model import LABELS, predict
 
 
 def evaluate(model, cases):
+    from sklearn.metrics import accuracy_score, confusion_matrix, f1_score
+
     rows = []
     for case in cases:
         try:

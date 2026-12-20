@@ -6,10 +6,6 @@ import platform
 import shutil
 import subprocess
 
-import joblib
-import mlflow
-import mlflow.sklearn
-
 from app.model import SEED, build_model
 from pipeline.quality import evaluate as evaluate_cases, gate
 from pipeline.store import ROOT, STATE, digest, read_json, release_dir, run_dir, write_json
@@ -22,6 +18,8 @@ INPUTS = {"train.csv": ROOT / "data/train.csv",
 
 
 def tracking():
+    import mlflow
+
     STATE.mkdir(parents=True, exist_ok=True)
     if not os.environ.get("MLFLOW_TRACKING_URI"):
         mlflow.set_tracking_uri(f"sqlite:///{STATE / 'mlflow.db'}")
@@ -71,6 +69,10 @@ def prepare(key, variant):
 
 
 def evaluate(key):
+    import joblib
+    import mlflow
+    import mlflow.sklearn
+
     directory = run_dir(key)
     manifest = read_json(directory / "manifest.json")
     for name, sha in manifest["input_sha256"].items():
@@ -119,6 +121,8 @@ def evaluate(key):
 
 
 def validate(key):
+    import mlflow
+
     directory = run_dir(key)
     report = read_json(directory / "evaluation.json")
     policy = read_json(directory / "policy.json")
@@ -134,6 +138,8 @@ def validate(key):
 
 
 def publish(key):
+    import mlflow
+
     directory = run_dir(key)
     if (directory / "published.json").exists():
         print(f"publish: reusing {key}")

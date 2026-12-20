@@ -1,8 +1,3 @@
-from sklearn.dummy import DummyClassifier
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.linear_model import LogisticRegression
-from sklearn.pipeline import FeatureUnion, Pipeline
-
 LABELS = ["access", "cards", "fraud", "payments"]
 MAX_LENGTH = 500
 SEED = 42
@@ -21,6 +16,11 @@ def validate_text(text):
 
 
 def build_model(variant):
+    from sklearn.dummy import DummyClassifier
+    from sklearn.feature_extraction.text import TfidfVectorizer
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.pipeline import FeatureUnion, Pipeline
+
     word = TfidfVectorizer(ngram_range=(1, 1), sublinear_tf=True)
     if variant == "baseline":
         features = word
