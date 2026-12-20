@@ -1,0 +1,33 @@
+{
+  "variant": "degraded",
+  "git_commit": "source-archive",
+  "source_sha256": {
+    "app/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/main.py": "48bdf6443d3006da5b3b975e86b4f46a523dd79c605428b2a4f8b61fd1b54049",
+    "app/model.py": "d34d38d6592838c4c9a3c95d199b5abd5fec20ac6e053c7cbe5f0ced2df27fc2",
+    "dags/signal_desk.py": "7419e6c134e25ebc40e4158e9c03fd7f66a1dfbd947f9173485b544fd482c9fa",
+    "pipeline/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pipeline/__main__.py": "701c083b81e060664dd42705a4cca0ab05c514de2201a5850cfce45a07a794ba",
+    "pipeline/quality.py": "23570d6d03a61ac55f61d5f25775ff5c150e5755053c530cce93d71ef5cf8051",
+    "pipeline/steps.py": "96da1ec36c034765ed2f1835d013c921807406fa665c9c3540246129fd7bcfc2",
+    "pipeline/store.py": "65bc704d3ad6faa3cc35d3be90107a05956ae8ca28d6503d783cb2201ef4a740",
+    "requirements-runtime.txt": "3b78e99d202b9d0401e06e192ee2b91e4167c7b322020934a67fc6adea11eda6",
+    "requirements.txt": "b45f17fa8c7ba9d6a51d8c6994990b8ab73e7add67af0a8d71120e030ce49d89"
+  },
+  "input_sha256": {
+    "train.csv": "c6d517c694e3ecc867a016771c7ac2f275d41ccd31c3072155d2a8c456a6bd44",
+    "cases.jsonl": "efead4c9e8e03c312e996ebbfd0d8722690bcde33b5c88deab36bc7dd10043a8",
+    "policy.json": "115b3b00c9f6fa727abba905b17de14f0a0bbcc5c84307c38084fafd1236f2a5"
+  },
+  "data_version": "synthetic-1.0.0",
+  "python": "3.11.14",
+  "dependencies": {
+    "scikit-learn": "1.6.1",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "joblib": "1.4.2",
+    "mlflow": "2.22.1"
+  },
+  "seed": 42,
+  "command": "python -m pipeline run --run-key airflow-154f7a3535122c84 --variant degraded"
+}

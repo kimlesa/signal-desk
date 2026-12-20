@@ -1,0 +1,11 @@
+{
+  "version": "airflow-3ad4b7c8570a5a89",
+  "variant": "candidate",
+  "git_commit": "3005022ce942e52c19aa71dd30445cf4d6560cd2",
+  "mlflow_run_id": "f873cb21a19547dfbe675d8e572da6c7",
+  "registry": "signal-desk-router",
+  "registry_version": "3",
+  "accuracy": 1.0,
+  "model_sha256": "d17909bff22879be56ef610495ecd77e4512c56080a343742cd31c8d468db58d",
+  "eval_sha256": "efead4c9e8e03c312e996ebbfd0d8722690bcde33b5c88deab36bc7dd10043a8"
+}

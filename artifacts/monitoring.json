@@ -1,0 +1,7 @@
+{
+  "requests": 9,
+  "median_ms": 2.078,
+  "p95_ms": 5.881,
+  "http_422": 3,
+  "http_5xx": 0
+}

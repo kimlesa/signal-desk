@@ -1,0 +1,5 @@
+active release: candidate-v2
+active release: baseline-v1
+active release: candidate-v2
+active release: candidate-v2
+{'requests': 9, 'median_ms': 2.078, 'p95_ms': 5.881, 'http_422': 3, 'http_5xx': 0}

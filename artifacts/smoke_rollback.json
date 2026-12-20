@@ -1,0 +1,107 @@
+[
+  {
+    "version": "candidate-v2",
+    "health": {
+      "status": "ok"
+    },
+    "requests": [
+      {
+        "status": 200,
+        "response": {
+          "category": "payments",
+          "confidence": 0.9324,
+          "manual_review": false,
+          "version": "candidate-v2",
+          "request_id": "63ec2138-9e7c-471b-abbd-72ab77aa30b9"
+        }
+      },
+      {
+        "status": 200,
+        "response": {
+          "category": "fraud",
+          "confidence": 0.697,
+          "manual_review": false,
+          "version": "candidate-v2",
+          "request_id": "45c97af1-2eb2-4757-aefc-1194a632e2ec"
+        }
+      },
+      {
+        "status": 200,
+        "response": {
+          "category": "cards",
+          "confidence": 0.8649,
+          "manual_review": false,
+          "version": "candidate-v2",
+          "request_id": "e1c1f027-d7e4-43e9-91b1-590d1c6d440c"
+        }
+      },
+      {
+        "status": 200,
+        "response": {
+          "category": "access",
+          "confidence": 0.7714,
+          "manual_review": false,
+          "version": "candidate-v2",
+          "request_id": "3eb4b9eb-7ecd-426a-b16f-e3e1c371b863"
+        }
+      },
+      {
+        "status": 422,
+        "response": {
+          "detail": "Provide a non-empty text string of at most 500 characters.",
+          "request_id": "8cb21e92-f551-48b0-abd3-974fc5fd80a7"
+        }
+      },
+      {
+        "status": 422,
+        "response": {
+          "detail": "Provide a non-empty text string of at most 500 characters.",
+          "request_id": "4fd7561d-477c-42cc-bc6d-f6167ac747c2"
+        }
+      },
+      {
+        "status": 422,
+        "response": {
+          "detail": "Provide a non-empty text string of at most 500 characters.",
+          "request_id": "793df109-2b9c-4509-ab3c-15787ffc8088"
+        }
+      }
+    ]
+  },
+  {
+    "version": "baseline-v1",
+    "health": {
+      "status": "ok"
+    },
+    "requests": [
+      {
+        "status": 200,
+        "response": {
+          "category": "payments",
+          "confidence": 0.9285,
+          "manual_review": false,
+          "version": "baseline-v1",
+          "request_id": "afb922ea-a697-4f38-b81c-3531c943ed22"
+        }
+      }
+    ]
+  },
+  {
+    "version": "candidate-v2",
+    "health": {
+      "status": "ok"
+    },
+    "requests": [
+      {
+        "status": 200,
+        "response": {
+          "category": "payments",
+          "confidence": 0.9324,
+          "manual_review": false,
+          "version": "candidate-v2",
+          "request_id": "d3cbfd7a-0559-445c-b462-1e0d4bab3769"
+        }
+      }
+    ]
+  }
+]

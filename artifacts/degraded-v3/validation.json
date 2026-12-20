@@ -1,0 +1,9 @@
+{
+  "passed": false,
+  "checks": {
+    "accuracy": false,
+    "invalid_rejection": true,
+    "valid_count": true,
+    "invalid_count": true
+  }
+}

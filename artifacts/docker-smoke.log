@@ -1,0 +1,20 @@
+Image
+sha256:367ec2dde204065a6fbd71713b4941859b36b3ee353b7de7ef681092e6c2aabe 603046802
+Candidate
+curl: (56) Recv failure: Connection reset by peer
+
+curl: (56) Recv failure: Connection reset by peer
+
+curl: (56) Recv failure: Connection reset by peer
+
+Baseline rollback
+284a180243cf33c4a9fe4085b4c52ff8e5e00e01a5fe039244f3e53aedfc6f3d
+{"status":"ok"}
+{"version":"baseline-v1","variant":"baseline","git_commit":"source-archive","mlflow_run_id":"ea8d9f9a0df04bf6a7571056c63049fa","registry":"signal-desk-router","registry_version":"1","accuracy":0.9375,"model_sha256":"180adbd1bd9d84de8090da5748d219652f6eb2452a10203b5b4984dad331317f","eval_sha256":"efead4c9e8e03c312e996ebbfd0d8722690bcde33b5c88deab36bc7dd10043a8"}
+{"category":"payments","confidence":0.9285,"manual_review":false,"version":"baseline-v1","request_id":"db8d8309-e459-4c7a-addc-720f013c5791"}
+signal-desk-rollback-check
+
+Candidate retry after transient connection reset
+{"status":"ok"}
+{"version":"candidate-v2","variant":"candidate","git_commit":"source-archive","mlflow_run_id":"163276a4c97c4052a58d445c82ec93b2","registry":"signal-desk-router","registry_version":"2","accuracy":1.0,"model_sha256":"2977944fbb6d67519a5b9edf4478f6ccedb022637e1d54aa51dfc78392c673cd","eval_sha256":"efead4c9e8e03c312e996ebbfd0d8722690bcde33b5c88deab36bc7dd10043a8"}
+{"category":"payments","confidence":0.9324,"manual_review":false,"version":"candidate-v2","request_id":"3ded67e4-04e3-401a-a343-9167259c57c1"}

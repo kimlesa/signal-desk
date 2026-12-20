@@ -1,0 +1,245 @@
+{
+  "accuracy": 0.9375,
+  "macro_f1": 0.9365079365079365,
+  "invalid_rejection": 1.0,
+  "valid_count": 16,
+  "invalid_count": 4,
+  "labels": [
+    "access",
+    "cards",
+    "fraud",
+    "payments"
+  ],
+  "confusion_matrix": [
+    [
+      4,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      4,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      4,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      3
+    ]
+  ],
+  "cases": [
+    {
+      "id": "01",
+      "category": "normal",
+      "expected": "cards",
+      "actual": "cards",
+      "confidence": 0.6175,
+      "correct": true
+    },
+    {
+      "id": "02",
+      "category": "normal",
+      "expected": "cards",
+      "actual": "cards",
+      "confidence": 0.8061,
+      "correct": true
+    },
+    {
+      "id": "03",
+      "category": "edge",
+      "expected": "cards",
+      "actual": "cards",
+      "confidence": 0.5417,
+      "correct": true
+    },
+    {
+      "id": "04",
+      "category": "typo",
+      "expected": "cards",
+      "actual": "cards",
+      "confidence": 0.6457,
+      "correct": true
+    },
+    {
+      "id": "05",
+      "category": "normal",
+      "expected": "payments",
+      "actual": "payments",
+      "confidence": 0.7229,
+      "correct": true
+    },
+    {
+      "id": "06",
+      "category": "normal",
+      "expected": "payments",
+      "actual": "payments",
+      "confidence": 0.7819,
+      "correct": true
+    },
+    {
+      "id": "07",
+      "category": "edge",
+      "expected": "payments",
+      "actual": "payments",
+      "confidence": 0.9285,
+      "correct": true
+    },
+    {
+      "id": "08",
+      "category": "typo",
+      "expected": "payments",
+      "actual": "fraud",
+      "confidence": 0.3201,
+      "correct": false
+    },
+    {
+      "id": "09",
+      "category": "normal",
+      "expected": "access",
+      "actual": "access",
+      "confidence": 0.7174,
+      "correct": true
+    },
+    {
+      "id": "10",
+      "category": "normal",
+      "expected": "access",
+      "actual": "access",
+      "confidence": 0.6044,
+      "correct": true
+    },
+    {
+      "id": "11",
+      "category": "typo",
+      "expected": "access",
+      "actual": "access",
+      "confidence": 0.5353,
+      "correct": true
+    },
+    {
+      "id": "12",
+      "category": "edge",
+      "expected": "access",
+      "actual": "access",
+      "confidence": 0.825,
+      "correct": true
+    },
+    {
+      "id": "13",
+      "category": "normal",
+      "expected": "fraud",
+      "actual": "fraud",
+      "confidence": 0.5582,
+      "correct": true
+    },
+    {
+      "id": "14",
+      "category": "normal",
+      "expected": "fraud",
+      "actual": "fraud",
+      "confidence": 0.6458,
+      "correct": true
+    },
+    {
+      "id": "15",
+      "category": "edge",
+      "expected": "fraud",
+      "actual": "fraud",
+      "confidence": 0.5813,
+      "correct": true
+    },
+    {
+      "id": "16",
+      "category": "edge",
+      "expected": "fraud",
+      "actual": "fraud",
+      "confidence": 0.6662,
+      "correct": true
+    },
+    {
+      "id": "17",
+      "category": "empty",
+      "expected": "invalid",
+      "actual": "invalid",
+      "confidence": null,
+      "correct": true
+    },
+    {
+      "id": "18",
+      "category": "whitespace",
+      "expected": "invalid",
+      "actual": "invalid",
+      "confidence": null,
+      "correct": true
+    },
+    {
+      "id": "19",
+      "category": "wrong_type",
+      "expected": "invalid",
+      "actual": "invalid",
+      "confidence": null,
+      "correct": true
+    },
+    {
+      "id": "20",
+      "category": "too_long",
+      "expected": "invalid",
+      "actual": "invalid",
+      "confidence": null,
+      "correct": true
+    }
+  ],
+  "variant": "baseline",
+  "model_parameters": {
+    "memory": "None",
+    "transform_input": "None",
+    "verbose": "False",
+    "features__analyzer": "word",
+    "features__binary": "False",
+    "features__decode_error": "strict",
+    "features__encoding": "utf-8",
+    "features__input": "content",
+    "features__lowercase": "True",
+    "features__max_df": "1.0",
+    "features__max_features": "None",
+    "features__min_df": "1",
+    "features__ngram_range": "(1, 1)",
+    "features__norm": "l2",
+    "features__preprocessor": "None",
+    "features__smooth_idf": "True",
+    "features__stop_words": "None",
+    "features__strip_accents": "None",
+    "features__sublinear_tf": "True",
+    "features__token_pattern": "(?u)\\b\\w\\w+\\b",
+    "features__tokenizer": "None",
+    "features__use_idf": "True",
+    "features__vocabulary": "None",
+    "classifier__C": "8.0",
+    "classifier__class_weight": "None",
+    "classifier__dual": "False",
+    "classifier__fit_intercept": "True",
+    "classifier__intercept_scaling": "1",
+    "classifier__l1_ratio": "None",
+    "classifier__max_iter": "500",
+    "classifier__multi_class": "deprecated",
+    "classifier__n_jobs": "None",
+    "classifier__penalty": "l2",
+    "classifier__random_state": "42",
+    "classifier__solver": "lbfgs",
+    "classifier__tol": "0.0001",
+    "classifier__verbose": "0",
+    "classifier__warm_start": "False"
+  },
+  "model_sha256": "d0ee3b9ab3a99cb9d7a66283b252d0bae8f9c200ee2842094c3b2d62ab9c936d",
+  "mlflow_run_id": "b17266f1870b4d2cbae6ba6cd3c66bff",
+  "experiment_id": "1"
+}

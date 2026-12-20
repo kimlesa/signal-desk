@@ -36,6 +36,14 @@ python -m pytest -q
 
 ## Эксперименты и выпуск
 
+| Версия | Accuracy | Macro F1 | Gate |
+|---|---:|---:|---|
+| baseline-v1 | 93.75% | 0.9365 | pass |
+| candidate-v2 | 100% | 1.0000 | pass |
+| degraded-v3 | 25% | 0.1000 | blocked |
+
+Фактические отчёты находятся в `artifacts/`; ID запусков и зарегистрированных версий указаны в паспорте. Для повторной оценки после изменений в репозитории используйте новый run-key.
+
 ```bash
 python -m pipeline run --variant baseline --run-key baseline-v1
 python -m pipeline run --variant candidate --run-key candidate-v2
@@ -69,9 +77,19 @@ export SIGNAL_PYTHON="$PWD/.runtime/bin/python"
 .airflow-venv/bin/airflow db migrate
 .airflow-venv/bin/airflow dags test signal_desk_release 2025-01-02T00:00:00+00:00 --conf '{"variant":"candidate"}'
 .airflow-venv/bin/airflow dags test signal_desk_release 2025-01-03T00:00:00+00:00 --conf '{"variant":"degraded"}'
-# повтор успешного запуска с той же датой
-.airflow-venv/bin/airflow dags test signal_desk_release 2025-01-02T00:00:00+00:00 --conf '{"variant":"candidate"}'
 ```
+
+Для автоматической проверки success → blocked → repeat в одном процессе используйте отдельное тестовое состояние:
+
+```bash
+export AIRFLOW_HOME="$PWD/.airflow/check"
+export SIGNAL_STATE="$PWD/.state/airflow-check"
+.airflow-venv/bin/airflow db migrate
+.airflow-venv/bin/python -m scripts.check_airflow
+unset SIGNAL_STATE
+```
+
+Эта проверка выполнена в локальном Docker-окружении с Airflow 2.10.5, результат записан в `artifacts/airflow-container-check.log`. Отдельный нативный DAG test на Mac также завершился успешно. В первом контейнерном тесте повтор вызвал ошибку внешнего ключа FAB (ab_user). В скрипте проверки явно загружены модели FAB, повтор затем прошёл успешно.
 
 DAG `signal_desk_release` имеет последовательность prepare → evaluate → validate → publish. При неуспешной проверке publish не выполняется. Для UI можно запустить `.airflow-venv/bin/airflow standalone` и открыть http://localhost:8080 (учётные данные появятся в консоли). См. [официальный Quick Start](https://airflow.apache.org/docs/apache-airflow/2.10.5/start.html).
 
@@ -96,12 +114,14 @@ curl -s -X POST http://127.0.0.1:8000/predict -H 'Content-Type: application/json
 
 ## Docker
 
+Установлен Docker Desktop 4.103.0 (Docker Engine 29.10.2). Если утилита Docker не найдена в новом терминале Mac, выполните `export PATH="$HOME/.docker/bin:$PATH"`.
+
 ```bash
 docker build -t signal-desk:1.0 .
 docker run --rm -p 8000:8000 --name signal-desk signal-desk:1.0
 ```
 
-Сборка обучает и публикует baseline и candidate, затем переносит только выпущенные модели в runtime-образ. Повторить curl-запросы выше. Для отката Docker: остановить контейнер, запустить `docker run --rm -p 8000:8000 -e SIGNAL_RELEASE=baseline-v1 signal-desk:1.0` и проверить /version и /predict. Для локального сервиса остановить текущий процесс, выполнить `python -m pipeline rollback --run-key baseline-v1`, повторить запуск и smoke-test. Возврат кандидата аналогично через его ID.
+Сборка обучает и публикует baseline и candidate, затем переносит только выпущенные модели в runtime-образ. Образ использует Python 3.11.14-slim-bookworm. На сетях с дополнительным доверенным CA можно передать PEM-файл в BuildKit без помещения сертификата в слой образа: `docker build --secret id=pip_ca,src=/path/to/trusted-ca.pem -t signal-desk:1.0 .`. На данном Mac такая сборка прошла проверку TLS с системными сертификатами. Повторить curl-запросы выше. Фактически контейнер проверен на 127.0.0.1:8001, чтобы локальный сервис на 8000 продолжал работать. Для отката Docker: остановить контейнер, запустить `docker run --rm -p 8000:8000 -e SIGNAL_RELEASE=baseline-v1 signal-desk:1.0` и проверить /version и /predict. Для локального сервиса остановить текущий процесс, выполнить `python -m pipeline rollback --run-key baseline-v1`, повторить запуск и smoke-test. Возврат кандидата аналогично через его ID.
 
 ## CI, логи и эксплуатация
 

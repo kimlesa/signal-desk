@@ -1,0 +1,27 @@
+INFO:     Started server process [86446]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:61671 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61758 - "GET /version HTTP/1.1" 200 OK
+INFO:     {"request_id": "96fb38d9-0b74-46e8-9cb5-b750c7642d6e", "status": 200, "version": "candidate-v2", "latency_ms": 13.122, "input_chars": 34, "category": "fraud", "manual_review": false}
+INFO:     127.0.0.1:61763 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62375 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62375 - "GET /version HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62375 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:62375 - "GET /version HTTP/1.1" 200 OK
+INFO:     {"request_id": "cc9df3e9-2e04-42f1-8da4-b964e138ee1b", "status": 200, "version": "candidate-v2", "latency_ms": 12.841, "input_chars": 34, "category": "fraud", "manual_review": false}
+INFO:     127.0.0.1:62529 - "POST /predict HTTP/1.1" 200 OK
+INFO:     {"request_id": "4899b525-2c02-47fa-9ee8-59631f69c3d8", "status": 200, "version": "candidate-v2", "latency_ms": 3.74, "input_chars": 20, "category": "payments", "manual_review": true}
+INFO:     127.0.0.1:62792 - "POST /predict HTTP/1.1" 200 OK
+INFO:     {"request_id": "bb8a5fa1-18be-46e9-955b-fbf293dd2c87", "status": 200, "version": "candidate-v2", "latency_ms": 5.569, "input_chars": 8, "category": "fraud", "manual_review": true}
+INFO:     127.0.0.1:62919 - "POST /predict HTTP/1.1" 200 OK
+INFO:     {"request_id": "e5731872-4efd-4629-b653-af8b22c73a85", "status": 200, "version": "candidate-v2", "latency_ms": 6.188, "input_chars": 14, "category": "payments", "manual_review": false}
+INFO:     127.0.0.1:63038 - "POST /predict HTTP/1.1" 200 OK
+INFO:     {"request_id": "5a8ff30c-c4e5-42e0-aed0-182a39fdb807", "status": 200, "version": "candidate-v2", "latency_ms": 16.414, "input_chars": 22, "category": "access", "manual_review": false}
+INFO:     127.0.0.1:50004 - "POST /predict HTTP/1.1" 200 OK
+INFO:     {"request_id": "ac7e399b-ba31-44c9-87a4-5489ae1ffd24", "status": 200, "version": "candidate-v2", "latency_ms": 3.804, "input_chars": 22, "category": "access", "manual_review": true}
+INFO:     127.0.0.1:50193 - "POST /predict HTTP/1.1" 200 OK
+INFO:     {"request_id": "7139334c-2ea9-40fb-84e2-cc6e4f2bc8c7", "status": 200, "version": "candidate-v2", "latency_ms": 2.376, "input_chars": 22, "category": "access", "manual_review": true}
+INFO:     127.0.0.1:50193 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51205 - "GET / HTTP/1.1" 200 OK

@@ -1,0 +1,11 @@
+{
+  "version": "baseline-v1",
+  "variant": "baseline",
+  "git_commit": "3005022ce942e52c19aa71dd30445cf4d6560cd2",
+  "mlflow_run_id": "b17266f1870b4d2cbae6ba6cd3c66bff",
+  "registry": "signal-desk-router",
+  "registry_version": "1",
+  "accuracy": 0.9375,
+  "model_sha256": "d0ee3b9ab3a99cb9d7a66283b252d0bae8f9c200ee2842094c3b2d62ab9c936d",
+  "eval_sha256": "efead4c9e8e03c312e996ebbfd0d8722690bcde33b5c88deab36bc7dd10043a8"
+}

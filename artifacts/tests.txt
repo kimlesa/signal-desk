@@ -1,0 +1,4 @@
+Command: .runtime/bin/python -m pytest -q
+........ [100%]
+8 passed, 1 warning in 395.47s (0:06:35)
+Warning: Starlette TestClient uses a deprecated anyio BlockingPortal alias.

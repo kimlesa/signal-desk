@@ -1,0 +1,11 @@
+{
+  "version": "candidate-v2",
+  "variant": "candidate",
+  "git_commit": "3005022ce942e52c19aa71dd30445cf4d6560cd2",
+  "mlflow_run_id": "30e9b6fac0a5445a88e5da9c59f5bf94",
+  "registry": "signal-desk-router",
+  "registry_version": "2",
+  "accuracy": 1.0,
+  "model_sha256": "2de1cabc2be7ed75b1c65257072a58ab9b9d1675487c9721ce0f384397701681",
+  "eval_sha256": "efead4c9e8e03c312e996ebbfd0d8722690bcde33b5c88deab36bc7dd10043a8"
+}

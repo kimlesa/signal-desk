@@ -1,0 +1,10 @@
+DB: sqlite:///<project>/.airflow/airflow.db
+Performing upgrade to the metadata database sqlite:///<project>/.airflow/airflow.db
+[2026-12-20T15:30:47.237+0300] {migration.py:207} INFO - Context impl SQLiteImpl.
+[2026-12-20T15:30:47.611+0300] {migration.py:210} INFO - Will assume non-transactional DDL.
+[2026-12-20T15:30:47.613+0300] {migration.py:207} INFO - Context impl SQLiteImpl.
+[2026-12-20T15:30:47.614+0300] {migration.py:210} INFO - Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running stamp_revision  -> 5f2621c13b39
+Database migrating done!

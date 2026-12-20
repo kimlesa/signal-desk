@@ -1,0 +1,532 @@
+DB: sqlite:////tmp/airflow/airflow.db
+Performing upgrade to the metadata database sqlite:////tmp/airflow/airflow.db
+[2026-12-20T13:01:45.931+0000] {migration.py:207} INFO - Context impl SQLiteImpl.
+[2026-12-20T13:01:45.931+0000] {migration.py:210} INFO - Will assume non-transactional DDL.
+[2026-12-20T13:01:45.932+0000] {migration.py:207} INFO - Context impl SQLiteImpl.
+[2026-12-20T13:01:45.932+0000] {migration.py:210} INFO - Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running stamp_revision  -> 5f2621c13b39
+Database migrating done!
+=== DAG TEST candidate 2025-01-02 00:00:00+00:00
+[2026-12-20T13:01:46.489+0000] {dag.py:4435} INFO - dagrun id: signal_desk_release
+[2026-12-20T13:01:46.506+0000] {dag.py:4451} INFO - created dagrun <DagRun signal_desk_release @ 2025-01-02 00:00:00+00:00: manual__2025-01-02T00:00:00+00:00, state:running, queued_at: None. externally triggered: False>
+[2026-12-20T13:01:46.514+0000] {dag.py:4396} INFO - [DAG TEST] starting task_id=prepare map_index=-1
+[2026-12-20T13:01:46.514+0000] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: signal_desk_release.prepare manual__2025-01-02T00:00:00+00:00 [scheduled]>
+[2026-12-20 13:01:46,533] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='signal_desk_release' AIRFLOW_CTX_TASK_ID='prepare' AIRFLOW_CTX_EXECUTION_DATE='2025-01-02T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-01-02T00:00:00+00:00'
+[2026-12-20T13:01:46.533+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='signal_desk_release' AIRFLOW_CTX_TASK_ID='prepare' AIRFLOW_CTX_EXECUTION_DATE='2025-01-02T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-01-02T00:00:00+00:00'
+[2026-12-20T13:01:46.534+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-20 13:01:46,541] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-20T13:01:46.541+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-20 13:01:46,542] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', ' "$SIGNAL_PYTHON" -m pipeline prepare --run-key "$SIGNAL_RUN_KEY" --variant "$SIGNAL_VARIANT"']
+[2026-12-20T13:01:46.542+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', ' "$SIGNAL_PYTHON" -m pipeline prepare --run-key "$SIGNAL_RUN_KEY" --variant "$SIGNAL_VARIANT"']
+[2026-12-20 13:01:46,544] {subprocess.py:99} INFO - Output:
+[2026-12-20T13:01:46.544+0000] {subprocess.py:99} INFO - Output:
+[2026-12-20 13:01:46,595] {subprocess.py:106} INFO - prepare: /project/.state/docker-airflow/runs/airflow-3ad4b7c8570a5a89
+[2026-12-20T13:01:46.595+0000] {subprocess.py:106} INFO - prepare: /project/.state/docker-airflow/runs/airflow-3ad4b7c8570a5a89
+[2026-12-20 13:01:46,599] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-20T13:01:46.599+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-20T13:01:46.606+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-20T13:01:46.606+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=signal_desk_release, task_id=prepare, run_id=manual__2025-01-02T00:00:00+00:00, execution_date=20250102T000000, start_date=, end_date=20261220T130146
+[2026-12-20T13:01:46.611+0000] {dag.py:4410} INFO - [DAG TEST] end task task_id=prepare map_index=-1
+[2026-12-20T13:01:46.616+0000] {dag.py:4396} INFO - [DAG TEST] starting task_id=evaluate map_index=-1
+[2026-12-20T13:01:46.616+0000] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: signal_desk_release.evaluate manual__2025-01-02T00:00:00+00:00 [scheduled]>
+[2026-12-20 13:01:46,624] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='signal_desk_release' AIRFLOW_CTX_TASK_ID='evaluate' AIRFLOW_CTX_EXECUTION_DATE='2025-01-02T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-01-02T00:00:00+00:00'
+[2026-12-20T13:01:46.624+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='signal_desk_release' AIRFLOW_CTX_TASK_ID='evaluate' AIRFLOW_CTX_EXECUTION_DATE='2025-01-02T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-01-02T00:00:00+00:00'
+[2026-12-20T13:01:46.624+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-20 13:01:46,624] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-20T13:01:46.624+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-20 13:01:46,625] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', ' "$SIGNAL_PYTHON" -m pipeline evaluate --run-key "$SIGNAL_RUN_KEY" --variant "$SIGNAL_VARIANT"']
+[2026-12-20T13:01:46.625+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', ' "$SIGNAL_PYTHON" -m pipeline evaluate --run-key "$SIGNAL_RUN_KEY" --variant "$SIGNAL_VARIANT"']
+[2026-12-20 13:01:46,626] {subprocess.py:99} INFO - Output:
+[2026-12-20T13:01:46.626+0000] {subprocess.py:99} INFO - Output:
+[2026-12-20 13:01:47,882] {subprocess.py:106} INFO - 2026/12/20 13:01:47 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+[2026-12-20T13:01:47.882+0000] {subprocess.py:106} INFO - 2026/12/20 13:01:47 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+[2026-12-20 13:01:47,909] {subprocess.py:106} INFO - 2026/12/20 13:01:47 INFO mlflow.store.db.utils: Updating database tables
+[2026-12-20T13:01:47.909+0000] {subprocess.py:106} INFO - 2026/12/20 13:01:47 INFO mlflow.store.db.utils: Updating database tables
+[2026-12-20 13:01:47,913] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+[2026-12-20T13:01:47.913+0000] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+[2026-12-20 13:01:47,913] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+[2026-12-20T13:01:47.913+0000] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+[2026-12-20 13:01:47,923] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade  -> 451aebb31d03, add metric step
+[2026-12-20T13:01:47.923+0000] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade  -> 451aebb31d03, add metric step
+[2026-12-20 13:01:47,934] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade 451aebb31d03 -> 90e64c465722, migrate user column to tags
+[2026-12-20T13:01:47.934+0000] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade 451aebb31d03 -> 90e64c465722, migrate user column to tags
+[2026-12-20 13:01:47,938] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade 90e64c465722 -> 181f10493468, allow nulls for metric values
+[2026-12-20T13:01:47.938+0000] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade 90e64c465722 -> 181f10493468, allow nulls for metric values
+[2026-12-20 13:01:47,946] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade 181f10493468 -> df50e92ffc5e, Add Experiment Tags Table
+[2026-12-20T13:01:47.946+0000] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade 181f10493468 -> df50e92ffc5e, Add Experiment Tags Table
+[2026-12-20 13:01:47,950] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade df50e92ffc5e -> 7ac759974ad8, Update run tags with larger limit
+[2026-12-20T13:01:47.950+0000] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade df50e92ffc5e -> 7ac759974ad8, Update run tags with larger limit
+[2026-12-20 13:01:47,957] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade 7ac759974ad8 -> 89d4b8295536, create latest metrics table
+[2026-12-20T13:01:47.957+0000] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade 7ac759974ad8 -> 89d4b8295536, create latest metrics table
+[2026-12-20 13:01:47,963] {subprocess.py:106} INFO - INFO  [89d4b8295536_create_latest_metrics_table_py] Migration complete!
+[2026-12-20T13:01:47.963+0000] {subprocess.py:106} INFO - INFO  [89d4b8295536_create_latest_metrics_table_py] Migration complete!
+[2026-12-20 13:01:47,965] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade 89d4b8295536 -> 2b4d017a5e9b, add model registry tables to db
+[2026-12-20T13:01:47.965+0000] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade 89d4b8295536 -> 2b4d017a5e9b, add model registry tables to db
+[2026-12-20 13:01:47,965] {subprocess.py:106} INFO - INFO  [2b4d017a5e9b_add_model_registry_tables_to_db_py] Adding registered_models and model_versions tables to database.
+[2026-12-20T13:01:47.965+0000] {subprocess.py:106} INFO - INFO  [2b4d017a5e9b_add_model_registry_tables_to_db_py] Adding registered_models and model_versions tables to database.
+[2026-12-20 13:01:47,969] {subprocess.py:106} INFO - INFO  [2b4d017a5e9b_add_model_registry_tables_to_db_py] Migration complete!
+[2026-12-20T13:01:47.969+0000] {subprocess.py:106} INFO - INFO  [2b4d017a5e9b_add_model_registry_tables_to_db_py] Migration complete!
+[2026-12-20 13:01:47,971] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade 2b4d017a5e9b -> cfd24bdc0731, Update run status constraint with killed
+[2026-12-20T13:01:47.971+0000] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade 2b4d017a5e9b -> cfd24bdc0731, Update run status constraint with killed
+[2026-12-20 13:01:47,980] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade cfd24bdc0731 -> 0a8213491aaa, drop_duplicate_killed_constraint
+[2026-12-20T13:01:47.980+0000] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade cfd24bdc0731 -> 0a8213491aaa, drop_duplicate_killed_constraint
+[2026-12-20 13:01:47,982] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade 0a8213491aaa -> 728d730b5ebd, add registered model tags table
+[2026-12-20T13:01:47.982+0000] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade 0a8213491aaa -> 728d730b5ebd, add registered model tags table
+[2026-12-20 13:01:47,986] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade 728d730b5ebd -> 27a6a02d2cf1, add model version tags table
+[2026-12-20T13:01:47.986+0000] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade 728d730b5ebd -> 27a6a02d2cf1, add model version tags table
+[2026-12-20 13:01:47,989] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade 27a6a02d2cf1 -> 84291f40a231, add run_link to model_version
+[2026-12-20T13:01:47.989+0000] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade 27a6a02d2cf1 -> 84291f40a231, add run_link to model_version
+[2026-12-20 13:01:47,993] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade 84291f40a231 -> a8c4a736bde6, allow nulls for run_id
+[2026-12-20T13:01:47.993+0000] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade 84291f40a231 -> a8c4a736bde6, allow nulls for run_id
+[2026-12-20 13:01:48,000] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade a8c4a736bde6 -> 39d1c3be5f05, add_is_nan_constraint_for_metrics_tables_if_necessary
+[2026-12-20T13:01:48.000+0000] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade a8c4a736bde6 -> 39d1c3be5f05, add_is_nan_constraint_for_metrics_tables_if_necessary
+[2026-12-20 13:01:48,011] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade 39d1c3be5f05 -> c48cb773bb87, reset_default_value_for_is_nan_in_metrics_table_for_mysql
+[2026-12-20T13:01:48.011+0000] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade 39d1c3be5f05 -> c48cb773bb87, reset_default_value_for_is_nan_in_metrics_table_for_mysql
+[2026-12-20 13:01:48,014] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade c48cb773bb87 -> bd07f7e963c5, create index on run_uuid
+[2026-12-20T13:01:48.014+0000] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade c48cb773bb87 -> bd07f7e963c5, create index on run_uuid
+[2026-12-20 13:01:48,023] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade bd07f7e963c5 -> 0c779009ac13, add deleted_time field to runs table
+[2026-12-20T13:01:48.023+0000] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade bd07f7e963c5 -> 0c779009ac13, add deleted_time field to runs table
+[2026-12-20 13:01:48,028] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade 0c779009ac13 -> cc1f77228345, change param value length to 500
+[2026-12-20T13:01:48.028+0000] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade 0c779009ac13 -> cc1f77228345, change param value length to 500
+[2026-12-20 13:01:48,036] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade cc1f77228345 -> 97727af70f4d, Add creation_time and last_update_time to experiments table
+[2026-12-20T13:01:48.036+0000] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade cc1f77228345 -> 97727af70f4d, Add creation_time and last_update_time to experiments table
+[2026-12-20 13:01:48,042] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade 97727af70f4d -> 3500859a5d39, Add Model Aliases table
+[2026-12-20T13:01:48.042+0000] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade 97727af70f4d -> 3500859a5d39, Add Model Aliases table
+[2026-12-20 13:01:48,047] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade 3500859a5d39 -> 7f2a7d5fae7d, add datasets inputs input_tags tables
+[2026-12-20T13:01:48.047+0000] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade 3500859a5d39 -> 7f2a7d5fae7d, add datasets inputs input_tags tables
+[2026-12-20 13:01:48,062] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade 7f2a7d5fae7d -> 2d6e25af4d3e, increase max param val length from 500 to 8000
+[2026-12-20T13:01:48.062+0000] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade 7f2a7d5fae7d -> 2d6e25af4d3e, increase max param val length from 500 to 8000
+[2026-12-20 13:01:48,070] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade 2d6e25af4d3e -> acf3f17fdcc7, add storage location field to model versions
+[2026-12-20T13:01:48.070+0000] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade 2d6e25af4d3e -> acf3f17fdcc7, add storage location field to model versions
+[2026-12-20 13:01:48,073] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade acf3f17fdcc7 -> 867495a8f9d4, add trace tables
+[2026-12-20T13:01:48.073+0000] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade acf3f17fdcc7 -> 867495a8f9d4, add trace tables
+[2026-12-20 13:01:48,085] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade 867495a8f9d4 -> 5b0e9adcef9c, add cascade deletion to trace tables foreign keys
+[2026-12-20T13:01:48.085+0000] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade 867495a8f9d4 -> 5b0e9adcef9c, add cascade deletion to trace tables foreign keys
+[2026-12-20 13:01:48,096] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade 5b0e9adcef9c -> 4465047574b1, increase max dataset schema size
+[2026-12-20T13:01:48.096+0000] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade 5b0e9adcef9c -> 4465047574b1, increase max dataset schema size
+[2026-12-20 13:01:48,098] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade 4465047574b1 -> f5a4f2784254, increase run tag value limit to 8000
+[2026-12-20T13:01:48.098+0000] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade 4465047574b1 -> f5a4f2784254, increase run tag value limit to 8000
+[2026-12-20 13:01:48,106] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade f5a4f2784254 -> 0584bdc529eb, add cascading deletion to datasets from experiments
+[2026-12-20T13:01:48.106+0000] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Running upgrade f5a4f2784254 -> 0584bdc529eb, add cascading deletion to datasets from experiments
+[2026-12-20 13:01:48,118] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+[2026-12-20T13:01:48.118+0000] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+[2026-12-20 13:01:48,118] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+[2026-12-20T13:01:48.118+0000] {subprocess.py:106} INFO - INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+[2026-12-20 13:01:48,143] {subprocess.py:106} INFO - 2026/12/20 13:01:48 WARNING mlflow.utils.git_utils: Failed to import Git (the Git executable is probably not on your PATH), so Git SHA is not available. Error: Failed to initialize: Bad git executable.
+[2026-12-20T13:01:48.143+0000] {subprocess.py:106} INFO - 2026/12/20 13:01:48 WARNING mlflow.utils.git_utils: Failed to import Git (the Git executable is probably not on your PATH), so Git SHA is not available. Error: Failed to initialize: Bad git executable.
+[2026-12-20 13:01:48,144] {subprocess.py:106} INFO - The git executable must be specified in one of the following ways:
+[2026-12-20T13:01:48.144+0000] {subprocess.py:106} INFO - The git executable must be specified in one of the following ways:
+[2026-12-20 13:01:48,144] {subprocess.py:106} INFO -     - be included in your $PATH
+[2026-12-20T13:01:48.144+0000] {subprocess.py:106} INFO -     - be included in your $PATH
+[2026-12-20 13:01:48,144] {subprocess.py:106} INFO -     - be set via $GIT_PYTHON_GIT_EXECUTABLE
+[2026-12-20T13:01:48.144+0000] {subprocess.py:106} INFO -     - be set via $GIT_PYTHON_GIT_EXECUTABLE
+[2026-12-20 13:01:48,144] {subprocess.py:106} INFO -     - explicitly set via git.refresh(<full-path-to-git-executable>)
+[2026-12-20T13:01:48.144+0000] {subprocess.py:106} INFO -     - explicitly set via git.refresh(<full-path-to-git-executable>)
+[2026-12-20 13:01:48,144] {subprocess.py:106} INFO - 
+[2026-12-20T13:01:48.144+0000] {subprocess.py:106} INFO - 
+[2026-12-20 13:01:48,144] {subprocess.py:106} INFO - All git commands will error until this is rectified.
+[2026-12-20T13:01:48.144+0000] {subprocess.py:106} INFO - All git commands will error until this is rectified.
+[2026-12-20 13:01:48,144] {subprocess.py:106} INFO - 
+[2026-12-20T13:01:48.144+0000] {subprocess.py:106} INFO - 
+[2026-12-20 13:01:48,144] {subprocess.py:106} INFO - This initial message can be silenced or aggravated in the future by setting the
+[2026-12-20T13:01:48.144+0000] {subprocess.py:106} INFO - This initial message can be silenced or aggravated in the future by setting the
+[2026-12-20 13:01:48,144] {subprocess.py:106} INFO - $GIT_PYTHON_REFRESH environment variable. Use one of the following values:
+[2026-12-20T13:01:48.144+0000] {subprocess.py:106} INFO - $GIT_PYTHON_REFRESH environment variable. Use one of the following values:
+[2026-12-20 13:01:48,144] {subprocess.py:106} INFO -     - quiet|q|silence|s|silent|none|n|0: for no message or exception
+[2026-12-20T13:01:48.144+0000] {subprocess.py:106} INFO -     - quiet|q|silence|s|silent|none|n|0: for no message or exception
+[2026-12-20 13:01:48,144] {subprocess.py:106} INFO -     - warn|w|warning|log|l|1: for a warning message (logging level CRITICAL, displayed by default)
+[2026-12-20T13:01:48.144+0000] {subprocess.py:106} INFO -     - warn|w|warning|log|l|1: for a warning message (logging level CRITICAL, displayed by default)
+[2026-12-20 13:01:48,144] {subprocess.py:106} INFO -     - error|e|exception|raise|r|2: for a raised exception
+[2026-12-20T13:01:48.144+0000] {subprocess.py:106} INFO -     - error|e|exception|raise|r|2: for a raised exception
+[2026-12-20 13:01:48,145] {subprocess.py:106} INFO - 
+[2026-12-20T13:01:48.145+0000] {subprocess.py:106} INFO - 
+[2026-12-20 13:01:48,145] {subprocess.py:106} INFO - Example:
+[2026-12-20T13:01:48.145+0000] {subprocess.py:106} INFO - Example:
+[2026-12-20 13:01:48,145] {subprocess.py:106} INFO -     export GIT_PYTHON_REFRESH=quiet
+[2026-12-20T13:01:48.145+0000] {subprocess.py:106} INFO -     export GIT_PYTHON_REFRESH=quiet
+[2026-12-20 13:01:48,145] {subprocess.py:106} INFO - 
+[2026-12-20T13:01:48.145+0000] {subprocess.py:106} INFO - 
+[2026-12-20 13:01:48,202] {subprocess.py:106} INFO - 2026/12/20 13:01:48 WARNING mlflow.models.signature: Failed to infer the model signature from the input example. Reason: AttributeError("'int' object has no attribute 'lower'"). To see the full traceback, set the logging level to DEBUG via `logging.getLogger("mlflow").setLevel(logging.DEBUG)`.
+[2026-12-20T13:01:48.202+0000] {subprocess.py:106} INFO - 2026/12/20 13:01:48 WARNING mlflow.models.signature: Failed to infer the model signature from the input example. Reason: AttributeError("'int' object has no attribute 'lower'"). To see the full traceback, set the logging level to DEBUG via `logging.getLogger("mlflow").setLevel(logging.DEBUG)`.
+[2026-12-20 13:01:48,407] {subprocess.py:106} INFO - evaluate: accuracy=1.000; run=cb28a6dba0e64751ae5a143f32fdfd44
+[2026-12-20T13:01:48.407+0000] {subprocess.py:106} INFO - evaluate: accuracy=1.000; run=cb28a6dba0e64751ae5a143f32fdfd44
+[2026-12-20 13:01:48,658] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-20T13:01:48.658+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-20T13:01:48.663+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-20T13:01:48.664+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=signal_desk_release, task_id=evaluate, run_id=manual__2025-01-02T00:00:00+00:00, execution_date=20250102T000000, start_date=, end_date=20261220T130148
+[2026-12-20T13:01:48.667+0000] {dag.py:4410} INFO - [DAG TEST] end task task_id=evaluate map_index=-1
+[2026-12-20T13:01:48.672+0000] {dag.py:4396} INFO - [DAG TEST] starting task_id=validate map_index=-1
+[2026-12-20T13:01:48.672+0000] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: signal_desk_release.validate manual__2025-01-02T00:00:00+00:00 [scheduled]>
+[2026-12-20 13:01:48,680] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='signal_desk_release' AIRFLOW_CTX_TASK_ID='validate' AIRFLOW_CTX_EXECUTION_DATE='2025-01-02T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-01-02T00:00:00+00:00'
+[2026-12-20T13:01:48.680+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='signal_desk_release' AIRFLOW_CTX_TASK_ID='validate' AIRFLOW_CTX_EXECUTION_DATE='2025-01-02T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-01-02T00:00:00+00:00'
+[2026-12-20T13:01:48.680+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-20 13:01:48,680] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-20T13:01:48.680+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-20 13:01:48,680] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', ' "$SIGNAL_PYTHON" -m pipeline validate --run-key "$SIGNAL_RUN_KEY" --variant "$SIGNAL_VARIANT"']
+[2026-12-20T13:01:48.680+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', ' "$SIGNAL_PYTHON" -m pipeline validate --run-key "$SIGNAL_RUN_KEY" --variant "$SIGNAL_VARIANT"']
+[2026-12-20 13:01:48,682] {subprocess.py:99} INFO - Output:
+[2026-12-20T13:01:48.682+0000] {subprocess.py:99} INFO - Output:
+[2026-12-20 13:01:49,722] {subprocess.py:106} INFO - validate: {'passed': True, 'checks': {'accuracy': True, 'invalid_rejection': True, 'valid_count': True, 'invalid_count': True}}
+[2026-12-20T13:01:49.722+0000] {subprocess.py:106} INFO - validate: {'passed': True, 'checks': {'accuracy': True, 'invalid_rejection': True, 'valid_count': True, 'invalid_count': True}}
+[2026-12-20 13:01:49,919] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-20T13:01:49.919+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-20T13:01:49.924+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-20T13:01:49.924+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=signal_desk_release, task_id=validate, run_id=manual__2025-01-02T00:00:00+00:00, execution_date=20250102T000000, start_date=, end_date=20261220T130149
+[2026-12-20T13:01:49.928+0000] {dag.py:4410} INFO - [DAG TEST] end task task_id=validate map_index=-1
+[2026-12-20T13:01:49.932+0000] {dag.py:4396} INFO - [DAG TEST] starting task_id=publish map_index=-1
+[2026-12-20T13:01:49.932+0000] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: signal_desk_release.publish manual__2025-01-02T00:00:00+00:00 [scheduled]>
+[2026-12-20 13:01:49,939] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='signal_desk_release' AIRFLOW_CTX_TASK_ID='publish' AIRFLOW_CTX_EXECUTION_DATE='2025-01-02T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-01-02T00:00:00+00:00'
+[2026-12-20T13:01:49.939+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='signal_desk_release' AIRFLOW_CTX_TASK_ID='publish' AIRFLOW_CTX_EXECUTION_DATE='2025-01-02T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-01-02T00:00:00+00:00'
+[2026-12-20T13:01:49.939+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-20 13:01:49,939] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-20T13:01:49.939+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-20 13:01:49,939] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', ' "$SIGNAL_PYTHON" -m pipeline publish --run-key "$SIGNAL_RUN_KEY" --variant "$SIGNAL_VARIANT"']
+[2026-12-20T13:01:49.939+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', ' "$SIGNAL_PYTHON" -m pipeline publish --run-key "$SIGNAL_RUN_KEY" --variant "$SIGNAL_VARIANT"']
+[2026-12-20 13:01:49,941] {subprocess.py:99} INFO - Output:
+[2026-12-20T13:01:49.941+0000] {subprocess.py:99} INFO - Output:
+[2026-12-20 13:01:51,050] {subprocess.py:106} INFO - Successfully registered model 'signal-desk-router'.
+[2026-12-20T13:01:51.050+0000] {subprocess.py:106} INFO - Successfully registered model 'signal-desk-router'.
+[2026-12-20 13:01:51,060] {subprocess.py:106} INFO - Created version '1' of model 'signal-desk-router'.
+[2026-12-20T13:01:51.060+0000] {subprocess.py:106} INFO - Created version '1' of model 'signal-desk-router'.
+[2026-12-20 13:01:51,062] {subprocess.py:106} INFO - validate: {'passed': True, 'checks': {'accuracy': True, 'invalid_rejection': True, 'valid_count': True, 'invalid_count': True}}
+[2026-12-20T13:01:51.062+0000] {subprocess.py:106} INFO - validate: {'passed': True, 'checks': {'accuracy': True, 'invalid_rejection': True, 'valid_count': True, 'invalid_count': True}}
+[2026-12-20 13:01:51,062] {subprocess.py:106} INFO - publish: airflow-3ad4b7c8570a5a89, registry version 1
+[2026-12-20T13:01:51.062+0000] {subprocess.py:106} INFO - publish: airflow-3ad4b7c8570a5a89, registry version 1
+[2026-12-20 13:01:51,330] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-20T13:01:51.330+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-20T13:01:51.336+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-20T13:01:51.336+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=signal_desk_release, task_id=publish, run_id=manual__2025-01-02T00:00:00+00:00, execution_date=20250102T000000, start_date=, end_date=20261220T130151
+[2026-12-20T13:01:51.340+0000] {dag.py:4410} INFO - [DAG TEST] end task task_id=publish map_index=-1
+[2026-12-20T13:01:51.342+0000] {dagrun.py:854} INFO - Marking run <DagRun signal_desk_release @ 2025-01-02 00:00:00+00:00: manual__2025-01-02T00:00:00+00:00, state:running, queued_at: None. externally triggered: False> successful
+[2026-12-20T13:01:51.342+0000] {dagrun.py:905} INFO - DagRun Finished: dag_id=signal_desk_release, execution_date=2025-01-02 00:00:00+00:00, run_id=manual__2025-01-02T00:00:00+00:00, run_start_date=2025-01-02 00:00:00+00:00, run_end_date=2026-12-20 13:01:51.342467+00:00, run_duration=61995711.342467, state=success, external_trigger=False, run_type=manual, data_interval_start=2025-01-02 00:00:00+00:00, data_interval_end=2025-01-02 00:00:00+00:00, dag_hash=None
+DAG RESULT candidate: success; key=airflow-3ad4b7c8570a5a89
+=== DAG TEST degraded 2025-01-03 00:00:00+00:00
+[2026-12-20T13:01:51.348+0000] {dag.py:4435} INFO - dagrun id: signal_desk_release
+[2026-12-20T13:01:51.351+0000] {dag.py:4451} INFO - created dagrun <DagRun signal_desk_release @ 2025-01-03 00:00:00+00:00: manual__2025-01-03T00:00:00+00:00, state:running, queued_at: None. externally triggered: False>
+[2026-12-20T13:01:51.356+0000] {dag.py:4396} INFO - [DAG TEST] starting task_id=prepare map_index=-1
+[2026-12-20T13:01:51.356+0000] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: signal_desk_release.prepare manual__2025-01-03T00:00:00+00:00 [scheduled]>
+[2026-12-20 13:01:51,368] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='signal_desk_release' AIRFLOW_CTX_TASK_ID='prepare' AIRFLOW_CTX_EXECUTION_DATE='2025-01-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-01-03T00:00:00+00:00'
+[2026-12-20T13:01:51.368+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='signal_desk_release' AIRFLOW_CTX_TASK_ID='prepare' AIRFLOW_CTX_EXECUTION_DATE='2025-01-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-01-03T00:00:00+00:00'
+[2026-12-20T13:01:51.368+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-20 13:01:51,368] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-20T13:01:51.368+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-20 13:01:51,369] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', ' "$SIGNAL_PYTHON" -m pipeline prepare --run-key "$SIGNAL_RUN_KEY" --variant "$SIGNAL_VARIANT"']
+[2026-12-20T13:01:51.369+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', ' "$SIGNAL_PYTHON" -m pipeline prepare --run-key "$SIGNAL_RUN_KEY" --variant "$SIGNAL_VARIANT"']
+[2026-12-20 13:01:51,371] {subprocess.py:99} INFO - Output:
+[2026-12-20T13:01:51.371+0000] {subprocess.py:99} INFO - Output:
+[2026-12-20 13:01:51,420] {subprocess.py:106} INFO - prepare: /project/.state/docker-airflow/runs/airflow-154f7a3535122c84
+[2026-12-20T13:01:51.420+0000] {subprocess.py:106} INFO - prepare: /project/.state/docker-airflow/runs/airflow-154f7a3535122c84
+[2026-12-20 13:01:51,425] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-20T13:01:51.425+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-20T13:01:51.431+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-20T13:01:51.431+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=signal_desk_release, task_id=prepare, run_id=manual__2025-01-03T00:00:00+00:00, execution_date=20250103T000000, start_date=, end_date=20261220T130151
+[2026-12-20T13:01:51.435+0000] {dag.py:4410} INFO - [DAG TEST] end task task_id=prepare map_index=-1
+[2026-12-20T13:01:51.440+0000] {dag.py:4396} INFO - [DAG TEST] starting task_id=evaluate map_index=-1
+[2026-12-20T13:01:51.440+0000] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: signal_desk_release.evaluate manual__2025-01-03T00:00:00+00:00 [scheduled]>
+[2026-12-20 13:01:51,450] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='signal_desk_release' AIRFLOW_CTX_TASK_ID='evaluate' AIRFLOW_CTX_EXECUTION_DATE='2025-01-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-01-03T00:00:00+00:00'
+[2026-12-20T13:01:51.450+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='signal_desk_release' AIRFLOW_CTX_TASK_ID='evaluate' AIRFLOW_CTX_EXECUTION_DATE='2025-01-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-01-03T00:00:00+00:00'
+[2026-12-20T13:01:51.450+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-20 13:01:51,450] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-20T13:01:51.450+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-20 13:01:51,450] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', ' "$SIGNAL_PYTHON" -m pipeline evaluate --run-key "$SIGNAL_RUN_KEY" --variant "$SIGNAL_VARIANT"']
+[2026-12-20T13:01:51.450+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', ' "$SIGNAL_PYTHON" -m pipeline evaluate --run-key "$SIGNAL_RUN_KEY" --variant "$SIGNAL_VARIANT"']
+[2026-12-20 13:01:51,452] {subprocess.py:99} INFO - Output:
+[2026-12-20T13:01:51.452+0000] {subprocess.py:99} INFO - Output:
+[2026-12-20 13:01:52,659] {subprocess.py:106} INFO - 2026/12/20 13:01:52 WARNING mlflow.utils.git_utils: Failed to import Git (the Git executable is probably not on your PATH), so Git SHA is not available. Error: Failed to initialize: Bad git executable.
+[2026-12-20T13:01:52.659+0000] {subprocess.py:106} INFO - 2026/12/20 13:01:52 WARNING mlflow.utils.git_utils: Failed to import Git (the Git executable is probably not on your PATH), so Git SHA is not available. Error: Failed to initialize: Bad git executable.
+[2026-12-20 13:01:52,660] {subprocess.py:106} INFO - The git executable must be specified in one of the following ways:
+[2026-12-20T13:01:52.660+0000] {subprocess.py:106} INFO - The git executable must be specified in one of the following ways:
+[2026-12-20 13:01:52,660] {subprocess.py:106} INFO -     - be included in your $PATH
+[2026-12-20T13:01:52.660+0000] {subprocess.py:106} INFO -     - be included in your $PATH
+[2026-12-20 13:01:52,660] {subprocess.py:106} INFO -     - be set via $GIT_PYTHON_GIT_EXECUTABLE
+[2026-12-20T13:01:52.660+0000] {subprocess.py:106} INFO -     - be set via $GIT_PYTHON_GIT_EXECUTABLE
+[2026-12-20 13:01:52,660] {subprocess.py:106} INFO -     - explicitly set via git.refresh(<full-path-to-git-executable>)
+[2026-12-20T13:01:52.660+0000] {subprocess.py:106} INFO -     - explicitly set via git.refresh(<full-path-to-git-executable>)
+[2026-12-20 13:01:52,660] {subprocess.py:106} INFO - 
+[2026-12-20T13:01:52.660+0000] {subprocess.py:106} INFO - 
+[2026-12-20 13:01:52,660] {subprocess.py:106} INFO - All git commands will error until this is rectified.
+[2026-12-20T13:01:52.660+0000] {subprocess.py:106} INFO - All git commands will error until this is rectified.
+[2026-12-20 13:01:52,660] {subprocess.py:106} INFO - 
+[2026-12-20T13:01:52.660+0000] {subprocess.py:106} INFO - 
+[2026-12-20 13:01:52,661] {subprocess.py:106} INFO - This initial message can be silenced or aggravated in the future by setting the
+[2026-12-20T13:01:52.661+0000] {subprocess.py:106} INFO - This initial message can be silenced or aggravated in the future by setting the
+[2026-12-20 13:01:52,661] {subprocess.py:106} INFO - $GIT_PYTHON_REFRESH environment variable. Use one of the following values:
+[2026-12-20T13:01:52.661+0000] {subprocess.py:106} INFO - $GIT_PYTHON_REFRESH environment variable. Use one of the following values:
+[2026-12-20 13:01:52,661] {subprocess.py:106} INFO -     - quiet|q|silence|s|silent|none|n|0: for no message or exception
+[2026-12-20T13:01:52.661+0000] {subprocess.py:106} INFO -     - quiet|q|silence|s|silent|none|n|0: for no message or exception
+[2026-12-20 13:01:52,661] {subprocess.py:106} INFO -     - warn|w|warning|log|l|1: for a warning message (logging level CRITICAL, displayed by default)
+[2026-12-20T13:01:52.661+0000] {subprocess.py:106} INFO -     - warn|w|warning|log|l|1: for a warning message (logging level CRITICAL, displayed by default)
+[2026-12-20 13:01:52,661] {subprocess.py:106} INFO -     - error|e|exception|raise|r|2: for a raised exception
+[2026-12-20T13:01:52.661+0000] {subprocess.py:106} INFO -     - error|e|exception|raise|r|2: for a raised exception
+[2026-12-20 13:01:52,661] {subprocess.py:106} INFO - 
+[2026-12-20T13:01:52.661+0000] {subprocess.py:106} INFO - 
+[2026-12-20 13:01:52,661] {subprocess.py:106} INFO - Example:
+[2026-12-20T13:01:52.661+0000] {subprocess.py:106} INFO - Example:
+[2026-12-20 13:01:52,661] {subprocess.py:106} INFO -     export GIT_PYTHON_REFRESH=quiet
+[2026-12-20T13:01:52.661+0000] {subprocess.py:106} INFO -     export GIT_PYTHON_REFRESH=quiet
+[2026-12-20 13:01:52,661] {subprocess.py:106} INFO - 
+[2026-12-20T13:01:52.661+0000] {subprocess.py:106} INFO - 
+[2026-12-20 13:01:52,725] {subprocess.py:106} INFO - 2026/12/20 13:01:52 WARNING mlflow.models.signature: Failed to infer the model signature from the input example. Reason: AttributeError("'int' object has no attribute 'lower'"). To see the full traceback, set the logging level to DEBUG via `logging.getLogger("mlflow").setLevel(logging.DEBUG)`.
+[2026-12-20T13:01:52.725+0000] {subprocess.py:106} INFO - 2026/12/20 13:01:52 WARNING mlflow.models.signature: Failed to infer the model signature from the input example. Reason: AttributeError("'int' object has no attribute 'lower'"). To see the full traceback, set the logging level to DEBUG via `logging.getLogger("mlflow").setLevel(logging.DEBUG)`.
+[2026-12-20 13:01:52,923] {subprocess.py:106} INFO - evaluate: accuracy=0.250; run=aa2f74c9de8946dd83d8846e66daeaef
+[2026-12-20T13:01:52.923+0000] {subprocess.py:106} INFO - evaluate: accuracy=0.250; run=aa2f74c9de8946dd83d8846e66daeaef
+[2026-12-20 13:01:53,212] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-20T13:01:53.212+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-20T13:01:53.219+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-20T13:01:53.219+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=signal_desk_release, task_id=evaluate, run_id=manual__2025-01-03T00:00:00+00:00, execution_date=20250103T000000, start_date=, end_date=20261220T130153
+[2026-12-20T13:01:53.224+0000] {dag.py:4410} INFO - [DAG TEST] end task task_id=evaluate map_index=-1
+[2026-12-20T13:01:53.230+0000] {dag.py:4396} INFO - [DAG TEST] starting task_id=validate map_index=-1
+[2026-12-20T13:01:53.230+0000] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: signal_desk_release.validate manual__2025-01-03T00:00:00+00:00 [scheduled]>
+[2026-12-20 13:01:53,238] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='signal_desk_release' AIRFLOW_CTX_TASK_ID='validate' AIRFLOW_CTX_EXECUTION_DATE='2025-01-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-01-03T00:00:00+00:00'
+[2026-12-20T13:01:53.238+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='signal_desk_release' AIRFLOW_CTX_TASK_ID='validate' AIRFLOW_CTX_EXECUTION_DATE='2025-01-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-01-03T00:00:00+00:00'
+[2026-12-20T13:01:53.238+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-20 13:01:53,239] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-20T13:01:53.239+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-20 13:01:53,239] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', ' "$SIGNAL_PYTHON" -m pipeline validate --run-key "$SIGNAL_RUN_KEY" --variant "$SIGNAL_VARIANT"']
+[2026-12-20T13:01:53.239+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', ' "$SIGNAL_PYTHON" -m pipeline validate --run-key "$SIGNAL_RUN_KEY" --variant "$SIGNAL_VARIANT"']
+[2026-12-20 13:01:53,241] {subprocess.py:99} INFO - Output:
+[2026-12-20T13:01:53.241+0000] {subprocess.py:99} INFO - Output:
+[2026-12-20 13:01:54,320] {subprocess.py:106} INFO - Quality gate blocked the release
+[2026-12-20T13:01:54.320+0000] {subprocess.py:106} INFO - Quality gate blocked the release
+[2026-12-20 13:01:54,320] {subprocess.py:106} INFO - validate: {'passed': False, 'checks': {'accuracy': False, 'invalid_rejection': True, 'valid_count': True, 'invalid_count': True}}
+[2026-12-20T13:01:54.320+0000] {subprocess.py:106} INFO - validate: {'passed': False, 'checks': {'accuracy': False, 'invalid_rejection': True, 'valid_count': True, 'invalid_count': True}}
+[2026-12-20 13:01:54,527] {subprocess.py:110} INFO - Command exited with return code 1
+[2026-12-20T13:01:54.527+0000] {subprocess.py:110} INFO - Command exited with return code 1
+[2026-12-20 13:01:54,530] {taskinstance.py:3313} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/tmp/airflow-env/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 768, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/airflow-env/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 734, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/airflow-env/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/airflow-env/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 424, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/airflow-env/lib/python3.11/site-packages/airflow/operators/bash.py", line 276, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2026-12-20T13:01:54.530+0000] {taskinstance.py:3313} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/tmp/airflow-env/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 768, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/airflow-env/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 734, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/airflow-env/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/airflow-env/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 424, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/airflow-env/lib/python3.11/site-packages/airflow/operators/bash.py", line 276, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2026-12-20T13:01:54.532+0000] {taskinstance.py:1226} INFO - Marking task as UP_FOR_RETRY. dag_id=signal_desk_release, task_id=validate, run_id=manual__2025-01-03T00:00:00+00:00, execution_date=20250103T000000, start_date=, end_date=20261220T130154
+[2026-12-20T13:01:54.537+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-20T13:01:54.537+0000] {dag.py:3090} ERROR - Task failed; ti=<TaskInstance: signal_desk_release.validate manual__2025-01-03T00:00:00+00:00 [up_for_retry]>
+Traceback (most recent call last):
+  File "/tmp/airflow-env/lib/python3.11/site-packages/airflow/models/dag.py", line 3083, in test
+    _run_task(
+  File "/tmp/airflow-env/lib/python3.11/site-packages/airflow/models/dag.py", line 4400, in _run_task
+    ti._run_raw_task(session=session, raise_on_defer=inline_trigger, mark_success=mark_success)
+  File "/tmp/airflow-env/lib/python3.11/site-packages/airflow/utils/session.py", line 94, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/airflow-env/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3006, in _run_raw_task
+    return _run_raw_task(
+           ^^^^^^^^^^^^^^
+  File "/tmp/airflow-env/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 274, in _run_raw_task
+    TaskInstance._execute_task_with_callbacks(
+  File "/tmp/airflow-env/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3161, in _execute_task_with_callbacks
+    result = self._execute_task(context, task_orig)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/airflow-env/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3185, in _execute_task
+    return _execute_task(self, context, task_orig)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/airflow-env/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 768, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/airflow-env/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 734, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/airflow-env/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/airflow-env/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 424, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/airflow-env/lib/python3.11/site-packages/airflow/operators/bash.py", line 276, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2026-12-20T13:01:54.543+0000] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: signal_desk_release.validate manual__2025-01-03T00:00:00+00:00 [up_for_retry]>, <TaskInstance: signal_desk_release.publish manual__2025-01-03T00:00:00+00:00 [None]>}
+[2026-12-20T13:01:55.563+0000] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: signal_desk_release.validate manual__2025-01-03T00:00:00+00:00 [up_for_retry]>, <TaskInstance: signal_desk_release.publish manual__2025-01-03T00:00:00+00:00 [None]>}
+[2026-12-20T13:01:56.585+0000] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: signal_desk_release.validate manual__2025-01-03T00:00:00+00:00 [up_for_retry]>, <TaskInstance: signal_desk_release.publish manual__2025-01-03T00:00:00+00:00 [None]>}
+[2026-12-20T13:01:57.605+0000] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: signal_desk_release.validate manual__2025-01-03T00:00:00+00:00 [up_for_retry]>, <TaskInstance: signal_desk_release.publish manual__2025-01-03T00:00:00+00:00 [None]>}
+[2026-12-20T13:01:58.626+0000] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: signal_desk_release.validate manual__2025-01-03T00:00:00+00:00 [up_for_retry]>, <TaskInstance: signal_desk_release.publish manual__2025-01-03T00:00:00+00:00 [None]>}
+[2026-12-20T13:01:59.644+0000] {dag.py:4396} INFO - [DAG TEST] starting task_id=validate map_index=-1
+[2026-12-20T13:01:59.645+0000] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: signal_desk_release.validate manual__2025-01-03T00:00:00+00:00 [scheduled]>
+[2026-12-20 13:01:59,661] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='signal_desk_release' AIRFLOW_CTX_TASK_ID='validate' AIRFLOW_CTX_EXECUTION_DATE='2025-01-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-01-03T00:00:00+00:00'
+[2026-12-20T13:01:59.661+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='signal_desk_release' AIRFLOW_CTX_TASK_ID='validate' AIRFLOW_CTX_EXECUTION_DATE='2025-01-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-01-03T00:00:00+00:00'
+[2026-12-20T13:01:59.662+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-20 13:01:59,662] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-20T13:01:59.662+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-20 13:01:59,662] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', ' "$SIGNAL_PYTHON" -m pipeline validate --run-key "$SIGNAL_RUN_KEY" --variant "$SIGNAL_VARIANT"']
+[2026-12-20T13:01:59.662+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', ' "$SIGNAL_PYTHON" -m pipeline validate --run-key "$SIGNAL_RUN_KEY" --variant "$SIGNAL_VARIANT"']
+[2026-12-20 13:01:59,666] {subprocess.py:99} INFO - Output:
+[2026-12-20T13:01:59.666+0000] {subprocess.py:99} INFO - Output:
+[2026-12-20 13:02:00,717] {subprocess.py:106} INFO - Quality gate blocked the release
+[2026-12-20T13:02:00.717+0000] {subprocess.py:106} INFO - Quality gate blocked the release
+[2026-12-20 13:02:00,717] {subprocess.py:106} INFO - validate: {'passed': False, 'checks': {'accuracy': False, 'invalid_rejection': True, 'valid_count': True, 'invalid_count': True}}
+[2026-12-20T13:02:00.717+0000] {subprocess.py:106} INFO - validate: {'passed': False, 'checks': {'accuracy': False, 'invalid_rejection': True, 'valid_count': True, 'invalid_count': True}}
+[2026-12-20 13:02:00,921] {subprocess.py:110} INFO - Command exited with return code 1
+[2026-12-20T13:02:00.921+0000] {subprocess.py:110} INFO - Command exited with return code 1
+[2026-12-20 13:02:00,924] {taskinstance.py:3313} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/tmp/airflow-env/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 768, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/airflow-env/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 734, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/airflow-env/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/airflow-env/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 424, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/airflow-env/lib/python3.11/site-packages/airflow/operators/bash.py", line 276, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2026-12-20T13:02:00.924+0000] {taskinstance.py:3313} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/tmp/airflow-env/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 768, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/airflow-env/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 734, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/airflow-env/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/airflow-env/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 424, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/airflow-env/lib/python3.11/site-packages/airflow/operators/bash.py", line 276, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2026-12-20T13:02:00.925+0000] {taskinstance.py:1226} INFO - Marking task as FAILED. dag_id=signal_desk_release, task_id=validate, run_id=manual__2025-01-03T00:00:00+00:00, execution_date=20250103T000000, start_date=, end_date=20261220T130200
+[2026-12-20T13:02:00.929+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-20T13:02:00.930+0000] {dag.py:3090} ERROR - Task failed; ti=<TaskInstance: signal_desk_release.validate manual__2025-01-03T00:00:00+00:00 [failed]>
+Traceback (most recent call last):
+  File "/tmp/airflow-env/lib/python3.11/site-packages/airflow/models/dag.py", line 3083, in test
+    _run_task(
+  File "/tmp/airflow-env/lib/python3.11/site-packages/airflow/models/dag.py", line 4400, in _run_task
+    ti._run_raw_task(session=session, raise_on_defer=inline_trigger, mark_success=mark_success)
+  File "/tmp/airflow-env/lib/python3.11/site-packages/airflow/utils/session.py", line 94, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/airflow-env/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3006, in _run_raw_task
+    return _run_raw_task(
+           ^^^^^^^^^^^^^^
+  File "/tmp/airflow-env/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 274, in _run_raw_task
+    TaskInstance._execute_task_with_callbacks(
+  File "/tmp/airflow-env/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3161, in _execute_task_with_callbacks
+    result = self._execute_task(context, task_orig)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/airflow-env/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3185, in _execute_task
+    return _execute_task(self, context, task_orig)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/airflow-env/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 768, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/airflow-env/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 734, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/airflow-env/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/airflow-env/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 424, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/airflow-env/lib/python3.11/site-packages/airflow/operators/bash.py", line 276, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2026-12-20T13:02:00.935+0000] {dagrun.py:823} ERROR - Marking run <DagRun signal_desk_release @ 2025-01-03 00:00:00+00:00: manual__2025-01-03T00:00:00+00:00, state:running, queued_at: None. externally triggered: False> failed
+[2026-12-20T13:02:00.935+0000] {dagrun.py:905} INFO - DagRun Finished: dag_id=signal_desk_release, execution_date=2025-01-03 00:00:00+00:00, run_id=manual__2025-01-03T00:00:00+00:00, run_start_date=2025-01-03 00:00:00+00:00, run_end_date=2026-12-20 13:02:00.935710+00:00, run_duration=61909320.93571, state=failed, external_trigger=False, run_type=manual, data_interval_start=2025-01-03 00:00:00+00:00, data_interval_end=2025-01-03 00:00:00+00:00, dag_hash=None
+DAG RESULT degraded: failed; key=airflow-154f7a3535122c84
+=== DAG TEST candidate 2025-01-02 00:00:00+00:00
+[2026-12-20T13:02:00.943+0000] {dag.py:4435} INFO - dagrun id: signal_desk_release
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/project/scripts/check_airflow.py", line 29, in <module>
+    repeat, repeated_key = test(2, "candidate")
+                           ^^^^^^^^^^^^^^^^^^^^
+  File "/project/scripts/check_airflow.py", line 16, in test
+    run = dag.test(execution_date=execution_date, run_conf={"variant": variant})
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/airflow-env/lib/python3.11/site-packages/airflow/utils/session.py", line 97, in wrapper
+    return func(*args, session=session, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/airflow-env/lib/python3.11/site-packages/airflow/models/dag.py", line 3024, in test
+    dr: DagRun = _get_or_create_dagrun(
+                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/airflow-env/lib/python3.11/site-packages/airflow/models/dag.py", line 4441, in _get_or_create_dagrun
+    session.commit()
+  File "/tmp/airflow-env/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 1454, in commit
+    self._transaction.commit(_to_root=self.future)
+  File "/tmp/airflow-env/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 832, in commit
+    self._prepare_impl()
+  File "/tmp/airflow-env/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 811, in _prepare_impl
+    self.session.flush()
+  File "/tmp/airflow-env/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 3449, in flush
+    self._flush(objects)
+  File "/tmp/airflow-env/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 3588, in _flush
+    with util.safe_reraise():
+  File "/tmp/airflow-env/lib/python3.11/site-packages/sqlalchemy/util/langhelpers.py", line 70, in __exit__
+    compat.raise_(
+  File "/tmp/airflow-env/lib/python3.11/site-packages/sqlalchemy/util/compat.py", line 211, in raise_
+    raise exception
+  File "/tmp/airflow-env/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 3549, in _flush
+    flush_context.execute()
+  File "/tmp/airflow-env/lib/python3.11/site-packages/sqlalchemy/orm/unitofwork.py", line 456, in execute
+    rec.execute(self)
+  File "/tmp/airflow-env/lib/python3.11/site-packages/sqlalchemy/orm/unitofwork.py", line 667, in execute
+    util.preloaded.orm_persistence.delete_obj(
+  File "/tmp/airflow-env/lib/python3.11/site-packages/sqlalchemy/orm/persistence.py", line 330, in delete_obj
+    table_to_mapper = base_mapper._sorted_tables
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/airflow-env/lib/python3.11/site-packages/sqlalchemy/util/langhelpers.py", line 1184, in __get__
+    obj.__dict__[self.__name__] = result = self.fget(obj)
+                                           ^^^^^^^^^^^^^^
+  File "/tmp/airflow-env/lib/python3.11/site-packages/sqlalchemy/orm/mapper.py", line 3386, in _sorted_tables
+    sorted_ = sql_util.sort_tables(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/airflow-env/lib/python3.11/site-packages/sqlalchemy/sql/ddl.py", line 1217, in sort_tables
+    for (t, fkcs) in sort_tables_and_constraints(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/airflow-env/lib/python3.11/site-packages/sqlalchemy/sql/ddl.py", line 1289, in sort_tables_and_constraints
+    filtered = filter_fn(fkc)
+               ^^^^^^^^^^^^^^
+  File "/tmp/airflow-env/lib/python3.11/site-packages/sqlalchemy/sql/ddl.py", line 1207, in _skip_fn
+    if skip_fn(fk):
+       ^^^^^^^^^^^
+  File "/tmp/airflow-env/lib/python3.11/site-packages/sqlalchemy/orm/mapper.py", line 3369, in skip
+    dep = table_to_mapper.get(fk.column.table)
+                              ^^^^^^^^^
+  File "/tmp/airflow-env/lib/python3.11/site-packages/sqlalchemy/util/langhelpers.py", line 1113, in __get__
+    obj.__dict__[self.__name__] = result = self.fget(obj)
+                                           ^^^^^^^^^^^^^^
+  File "/tmp/airflow-env/lib/python3.11/site-packages/sqlalchemy/sql/schema.py", line 2532, in column
+    return self._resolve_column()
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/airflow-env/lib/python3.11/site-packages/sqlalchemy/sql/schema.py", line 2543, in _resolve_column
+    raise exc.NoReferencedTableError(
+sqlalchemy.exc.NoReferencedTableError: Foreign key associated with column 'dag_run_note.user_id' could not find table 'ab_user' with which to generate a foreign key to target column 'id'
