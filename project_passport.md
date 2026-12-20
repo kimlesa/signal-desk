@@ -44,6 +44,8 @@ API: GET /health, GET /version, POST /predict. Образ `signal-desk:1.0` ус
 
 Удалённый CI для проверенного commit прошёл успешно: [GitHub Actions, run 50634090622](https://github.com/kimlesa/signal-desk/actions/runs/50634090622). Сохранён артефакт `quality-reports` с отчётами gate.
 
+Перед сдачей проведена повторная проверка двух чистых клонов публичного репозитория: GitHub Actions, новая Docker-сборка, тесты, модели и gate, Registry, Airflow, API и откат. Результаты и метаданные проверенного commit приведены в [artifacts/fresh-clone-check.md](artifacts/fresh-clone-check.md).
+
 ## Мониторинг и откат
 
 Фактическая проверка FastAPI через TestClient на опубликованных моделях: candidate-v2 → baseline-v1 → candidate-v2. 9 запросов, медиана 2.078 мс, p95 5.881 мс, 3 ожидаемых ответа 422, 0 ошибок 5xx. См. `artifacts/smoke_rollback.json`, `artifacts/requests.jsonl`, `artifacts/monitoring.json`. Измерения относятся к локальному процессу на Apple Silicon с 16 ГБ RAM; сетевые задержки в них не учитываются.

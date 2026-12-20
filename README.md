@@ -29,18 +29,26 @@ Baseline — TF-IDF слов + логистическая регрессия. Ca
 
 ## Установка
 
-Репозиторий: [kimlesa/signal-desk](https://github.com/kimlesa/signal-desk). Клонировать `git clone https://github.com/kimlesa/signal-desk.git` и перейти в папку `signal-desk`.
+Репозиторий публичный: [kimlesa/signal-desk](https://github.com/kimlesa/signal-desk). Для первого запуска выполните:
 
-На текущем Mac уже созданы `.runtime` и `.airflow-venv`; достаточно активировать нужное окружение. При чистом клонировании установите Python 3.11, например через [uv](https://docs.astral.sh/uv/).
+```bash
+git clone https://github.com/kimlesa/signal-desk.git
+cd signal-desk
+```
+
+Чтобы сразу запустить веб-интерфейс с обученной моделью, достаточно Git и Docker Desktop (см. [Docker](#docker)). Для полного жизненного цикла в локальном Python установите Python 3.11, например через [uv](https://docs.astral.sh/uv/). Окружения `.runtime` и `.airflow-venv`, база MLflow и файлы моделей создаются при запуске.
 
 Python 3.11, Git; для контейнера Docker Desktop. GPU, API-ключ и облако не нужны. На Mac с Apple Silicon достаточно CPU и нескольких гигабайт свободного места. Команды выполнять из корня проекта.
 
 ```bash
+python3.11 --version
 python3.11 -m venv .runtime
 source .runtime/bin/activate
 pip install -r requirements.txt
 python -m pytest -q
 ```
+
+Если установка в доверенной корпоративной сети завершается ошибкой `CERTIFICATE_VERIFY_FAILED`, экспортируйте путь к PEM-файлу доверенных корневых сертификатов этой сети (`export PIP_CERT=/path/to/trusted-ca.pem`) и повторите `pip install`. Эта настройка применяется и к отдельному окружению Airflow. Проверку TLS отключать не требуется.
 
 ## Эксперименты и выпуск
 
@@ -95,6 +103,7 @@ export SIGNAL_STATE="$PWD/.state/airflow-check"
 .airflow-venv/bin/airflow db migrate
 .airflow-venv/bin/python -m scripts.check_airflow
 unset SIGNAL_STATE
+export AIRFLOW_HOME="$PWD/.airflow"
 ```
 
 Эта проверка выполнена в локальном Docker-окружении с Airflow 2.10.5, результат записан в `artifacts/airflow-container-check.log`. Отдельный нативный DAG test на Mac также завершился успешно. В первом контейнерном тесте повтор вызвал ошибку внешнего ключа FAB (ab_user). В скрипте проверки явно загружены модели FAB, повтор затем прошёл успешно.
@@ -145,13 +154,22 @@ docker build -f scripts/Dockerfile.airflow-ui \
 bash scripts/start_walkthrough.sh
 ```
 
-MLflow доступен на http://127.0.0.1:5001, Airflow на http://127.0.0.1:8085. После успешного запуска DAG повторить `bash scripts/start_walkthrough.sh`, чтобы запустить API на http://127.0.0.1:8002. Для загрузки нового опубликованного релиза выполнить `docker restart signal-desk-live`.
+MLflow доступен на http://127.0.0.1:5001, Airflow на http://127.0.0.1:8085. При первом запуске дождитесь готовности Airflow, войдите как `admin` с паролем из локального файла `.airflow/standalone_admin_password.txt` и запустите DAG `signal_desk_release` с вариантом `candidate`. То же можно выполнить из терминала:
+
+```bash
+docker exec signal-desk-airflow-ui airflow dags unpause signal_desk_release
+docker exec signal-desk-airflow-ui airflow dags trigger signal_desk_release --conf '{"variant":"candidate"}'
+```
+
+Когда в Airflow запуск получит статус success, повторите `bash scripts/start_walkthrough.sh`, чтобы запустить API на http://127.0.0.1:8002. Для загрузки нового опубликованного релиза выполните `docker restart signal-desk-live`.
 
 ## CI, логи и эксплуатация
 
 После выпуска baseline-v1 и candidate-v2 можно получить свидетельства запросов, мониторинга и отката командой `python -m scripts.demo_evidence`.
 
 GitHub Actions определён в `.github/workflows/ci.yml`: тесты, выпуск допустимой версии, проверка блокировки деградировавшей модели, сохранение отчётов. Тот же сценарий успешно проверен в чистом локальном Git-клоне внутри Docker; см. `artifacts/clean-clone-ci.log`. Удалённые запуски доступны во вкладке [Actions](https://github.com/kimlesa/signal-desk/actions).
+
+Результаты финальной проверки на двух независимых чистых клонах, включая сборку Docker, Airflow, MLflow Registry, запуск API и откат, собраны в [artifacts/fresh-clone-check.md](artifacts/fresh-clone-check.md).
 
 Первый [успешный запуск GitHub Actions](https://github.com/kimlesa/signal-desk/actions/runs/50634090622) содержит артефакт `quality-reports`. Сведения о более позднем выпуске для стенда защиты (Registry version 4) и блокировке деградировавшей модели сохранены в `artifacts/airflow-defense-success/` и `artifacts/airflow-defense-blocked/`.
 
